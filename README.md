@@ -1,49 +1,132 @@
-# Quickeee. — 5-Screen Quick-Commerce Shopping Flow
+# Quickeee Fashion
 
-A responsive, zero-backend 5-screen shopping experience built in **Vanilla JavaScript, HTML5, and CSS3**, inspired by high-contrast quick-commerce dashboards (Deep Navy `#0D223D` + Electric Lime `#A8F000`).
+A responsive, zero-backend fashion shopping demo for a quick-commerce experience. Browse a curated catalogue, add variants to a persistent bag, apply coupons, complete a simulated checkout, and confirm an order.
 
-## Screens Implemented
-1. **01 · Product Listing (`js/screens/listing.js`)**:
-   - 16 curated grocery & pantry products with brand, name, image (with SVG fallbacks), MRP struck through, discount %, and inline variant/pack-size pills.
-   - Live search, category tabs, price range filter, sorting (Featured, Price Low→High, Price High→Low, Discount %), wishlist toggle, skeleton loader, and empty state.
-2. **02 · Bag (`js/screens/bag.js`)**:
-   - Quantity steppers, inline variant switching (merges duplicate variants cleanly), remove with 4.5s **Undo** toast, and Save for Later.
-   - Free delivery progress bar (free above ₹999, otherwise ₹49), complete MRP/discount/coupon/delivery breakdown, and empty bag state.
-3. **03 · Coupons (`js/screens/coupons.js`)**:
-   - 6 coupons (flat & percentage with caps) split into **Available** and **Unavailable** with exact unlock reasons (e.g. `Add ₹240 more to unlock`).
-   - Best Offer highlight, manual promo code validation, expandable Terms & Conditions, and one-click copy.
-4. **04 · Checkout & Payment (`js/screens/checkout.js`)**:
-   - Saved address selector + validated Add New Address modal, delivery slot picker, and sticky order summary.
-   - **UPI** (app quick-picks + format validation, plus `fail@upi` mock failure trigger), **Card** (saved masked cards + 4-digit grouped input, expiry, CVV, Visa/Mastercard/RuPay detection), **NetBanking** (popular quick-picks + bank dropdown), and **COD** (automatically disabled for orders ≥ ₹5,000).
-   - Processing state with double-tap prevention.
-5. **05 · Payment Success & Retry (`js/screens/success.js`)**:
-   - Animated confirmation with Order ID, amount paid, payment method, timestamp, delivery slot, items summary, downloadable `.txt` receipt, and a mock failure/retry path.
+The application is implemented in React and lives in [`quickeee-react/`](quickeee-react/).
 
-## Project Structure
-```text
-├── index.html
-├── css/
-│   └── styles.css
-└── js/
-    ├── data.js          # Mock catalogue, coupons, addresses, banks
-    ├── utils.js         # INR formatting, totals engine, validators
-    ├── state.js         # Central store + localStorage persistence
-    ├── components.js    # Header, stepper, product card, modals
-    ├── app.js           # Hash router & bootstrap
-    └── screens/
-        ├── listing.js
-        ├── bag.js
-        ├── coupons.js
-        ├── checkout.js
-        └── success.js
+## Features
+
+- 18 curated fashion products across tees, shirts, jeans, sneakers, jackets, and accessories
+- Category filters and live search across product name, brand, and category
+- Product variant selection for sizes and colors
+- Persistent shopping bag with quantity controls and item removal
+- Animated page transitions and toast notifications
+- Flat and percentage coupons with minimum-order and maximum-discount rules
+- Coupon code validation and coupon terms
+- Address and delivery-slot selection
+- Mock UPI, card, net-banking, and cash-on-delivery checkout
+- Payment failure simulation and retry flow
+- Animated order confirmation and delivery status
+- Cart, coupon, address, slot, payment, and order state persisted in `localStorage`
+
+## Tech Stack
+
+- React 18
+- TypeScript
+- Vite
+- React Router
+- Zustand with persistence
+- Framer Motion
+- Tailwind CSS
+- Vitest
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Install and run
+
+```bash
+cd quickeee-react
+npm install
+npm run dev
 ```
 
-## Setup & Run
-No build step or dependencies required:
-- **Option 1**: Open `index.html` directly in any modern browser.
-- **Option 2**: Serve locally with any static server (e.g. `npx serve .` or VS Code Live Server) and open `http://localhost:3000`.
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-## Key Decisions & Trade-offs
-- **Zero-build Vanilla JS**: Uses classic `<script defer>` modules instead of ES module imports so the app works reliably both over `http://` (Vercel/Netlify) and `file://` without CORS issues.
-- **Single Source of Truth for Totals**: `QUICKEEE_UTILS.calculateTotals()` computes MRP, product discount, coupon eligibility/discount, delivery fee, and COD eligibility in one place so all 5 screens stay in sync.
-- **With more time**: Would add unit tests for `calculateTotals` and validators, plus a React/TypeScript migration if scaling to a larger multi-team codebase.
+### Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+The production build is generated in `quickeee-react/dist/`.
+
+### Run tests
+
+```bash
+npm test
+```
+
+Watch mode is also available:
+
+```bash
+npm run test:watch
+```
+
+## Application Flow
+
+| Route | Purpose |
+| --- | --- |
+| `/listing` | Browse and search products |
+| `/bag` | Review items, quantities, delivery fee, and coupon |
+| `/coupons` | Browse or manually enter a coupon |
+| `/checkout` | Choose address, delivery slot, and payment method |
+| `/success` | View the confirmed order and delivery progress |
+
+Unknown routes redirect to `/listing`.
+
+## Demo Notes
+
+This project is a front-end prototype. Checkout is simulated and does not process real payments or create real orders.
+
+To test the failure state:
+
+1. Add items to the bag and open `/checkout`.
+2. Select **UPI**.
+3. Enter a valid UPI ID containing `fail`, for example `fail@upi`.
+4. Submit payment.
+5. Use **Try Again** or switch payment methods to retry.
+
+COD is disabled when the final order total exceeds ₹5,000.
+
+## Pricing Rules
+
+Pricing is centralized in `src/lib/pricing.ts`.
+
+- Product discount: MRP minus selling price
+- Delivery is free when the subtotal after coupon discount is at least ₹999
+- Otherwise, delivery costs ₹49
+- Flat coupons subtract a fixed amount up to `maxDiscount`
+- Percentage coupons calculate a percentage discount up to `maxDiscount`
+- The final total cannot be negative
+
+## Project Structure
+
+```text
+quickeee-react/
+├── public/
+├── src/
+│   ├── components/       # Shared UI components
+│   ├── data/             # Product, coupon, address, and bank data
+│   ├── lib/              # Pricing, formatting, validation, and tests
+│   ├── screens/          # Listing, bag, coupons, checkout, and success
+│   ├── store/            # Zustand store and localStorage persistence
+│   ├── styles/           # Global Tailwind-based styles
+│   ├── types/            # Shared TypeScript types
+│   ├── App.tsx           # Routes and application shell
+│   └── main.tsx          # React entry point
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.ts
+└── vercel.json
+```
+
+## Deployment
+
+The included `vercel.json` rewrites all routes to `index.html`, allowing React Router routes to work on direct navigation and page refresh.
