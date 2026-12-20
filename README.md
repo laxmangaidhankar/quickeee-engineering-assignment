@@ -1,4 +1,3 @@
-# Quickeee Fashion
 
 A responsive, zero-backend fashion shopping demo for a quick-commerce experience. Browse a curated catalogue, add variants to a persistent bag, apply coupons, complete a simulated checkout, and confirm an order.
 
@@ -18,6 +17,12 @@ The application is implemented in React and lives in [`quickeee-react/`](quickee
 - Payment failure simulation and retry flow
 - Animated order confirmation and delivery status
 - Cart, coupon, address, slot, payment, and order state persisted in `localStorage`
+
+<img width="1904" height="1052" alt="image" src="https://github.com/user-attachments/assets/93ce075f-bc50-4432-b137-d1ba8aa21b19" />
+<img width="1905" height="949" alt="image" src="https://github.com/user-attachments/assets/2395ae44-34ca-4a28-865c-9ad7ec8076e5" />
+<img width="1902" height="1046" alt="image" src="https://github.com/user-attachments/assets/a3652e55-dfe7-46c0-8928-31a1db4ef2e5" />
+<img width="1918" height="1017" alt="image" src="https://github.com/user-attachments/assets/f2bcb2fe-fd71-4924-ac91-6cfad44da009" />
+
 
 ## Tech Stack
 
